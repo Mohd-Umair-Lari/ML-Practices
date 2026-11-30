@@ -10,21 +10,8 @@ print("Torch version:", torch.__version__)
 print("CUDA available:", torch.cuda.is_available())
 print("GPU name:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "None")
 
-corpus = [
-    "hello friends how are you",
-    "the tea is very hot",
-    "my name is Aarohi",
-    "the roads of Delhi are busy",
-    "it is raining in Mumbai",
-    "the train is late again",
-    "i love eating samosas and drinking tea",
-    "holi is my favorite festival",
-    "diwali brings lights and sweets",
-    "india won the cricket match"
-]
-
-corpus = [s + " <END>" for s in corpus]
-text = " ".join(corpus)
+with open("corpus.txt","r",encoding="utf-8") as file:
+    text=file.read()
 print (text)
 
 words = list(set(text.split()))
@@ -56,8 +43,6 @@ def get_batch(batch_size=16):
     x = torch.stack([data[i:i+block_size] for i in ix])  
     y = torch.stack([data[i+1:i+block_size+1] for i in ix]) 
     return x, y
-
-
 
 
 class TinyGPT(nn.Module):

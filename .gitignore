@@ -1,1 +1,3 @@
 /RAG/.env
+/LLM/tokenizer.model
+/LLM/tokenizer.vocab
